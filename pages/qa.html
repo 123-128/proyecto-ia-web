@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA y Testing con IA - DevAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="bg-gray-950 text-white font-inter flex flex-col min-h-screen selection:bg-fuchsia-500/30 selection:text-fuchsia-100">
+
+    <nav class="glassmorphism sticky top-0 z-50 bg-gray-950/80 border-b border-white/5 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <a href="../index.html" class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-400 to-pink-500 hover:opacity-80 transition-opacity">
+                        DevAI
+                    </a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-6">
+                        <a href="../index.html" class="px-3 py-2 text-sm font-medium text-gray-300 hover:text-fuchsia-400 transition-colors">Inicio</a>
+                        <a href="generative-ai.html" class="px-3 py-2 text-sm font-medium text-gray-300 hover:text-fuchsia-400 transition-colors">IA Generativa</a>
+                        <a href="agents.html" class="px-3 py-2 text-sm font-medium text-gray-300 hover:text-fuchsia-400 transition-colors">Agentes</a>
+                        <a href="qa.html" class="px-3 py-2 text-sm font-medium text-fuchsia-400 transition-colors">QA & Testing</a>
+                    </div>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <button id="menu-btn" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-fuchsia-400 hover:bg-white/5 transition-colors duration-300">
+                        <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-900 border-b border-white/5">
+            <div class="px-4 pt-2 pb-4 space-y-2">
+                <a href="../index.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-fuchsia-400 hover:bg-white/5 transition-colors">Inicio</a>
+                <a href="generative-ai.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-fuchsia-400 hover:bg-white/5 transition-colors">IA Generativa</a>
+                <a href="agents.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-fuchsia-400 hover:bg-white/5 transition-colors">Agentes</a>
+                <a href="qa.html" class="block px-3 py-2 rounded-md text-base font-medium text-fuchsia-400 bg-fuchsia-500/10">QA & Testing</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <h1 class="text-4xl md:text-6xl font-extrabold mb-16 text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-400 to-pink-500 text-center tracking-tight">QA Automático e IA</h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+            <div class="bg-gray-900/50 p-8 rounded-3xl border border-white/5 hover:border-fuchsia-500/40 transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-[0_15px_30px_-10px_rgba(217,70,239,0.15)] relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-fuchsia-500/5 rounded-full blur-3xl group-hover:bg-fuchsia-500/10 transition-colors"></div>
+                <h3 class="text-2xl font-bold mb-4 text-gray-100 group-hover:text-fuchsia-400 transition-colors relative z-10">Self-healing Tests</h3>
+                <p class="text-gray-400 leading-relaxed relative z-10">
+                    Las pruebas tradicionales fallan cuando cambian los selectores. Los <em class="text-gray-300">self-healing tests</em> utilizan IA para identificar el elemento correcto reduciendo el mantenimiento de E2E.
+                </p>
+            </div>
+            
+            <div class="bg-gray-900/50 p-8 rounded-3xl border border-white/5 hover:border-pink-500/40 transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-[0_15px_30px_-10px_rgba(236,72,153,0.15)] relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-pink-500/5 rounded-full blur-3xl group-hover:bg-pink-500/10 transition-colors"></div>
+                <h3 class="text-2xl font-bold mb-4 text-gray-100 group-hover:text-pink-400 transition-colors relative z-10">Visual Testing</h3>
+                <p class="text-gray-400 leading-relaxed relative z-10">
+                    La IA analiza capturas de pantalla para detectar cambios visuales no deseados, desalineaciones o errores visuales en la interfaz.
+                </p>
+            </div>
+        </div>
+
+        <div class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 text-gray-100 flex items-center">
+                <span class="w-8 h-1 bg-fuchsia-500 rounded-full mr-4 block"></span>
+                QA Tradicional vs IA
+            </h2>
+            <div class="bg-gray-900/40 rounded-2xl overflow-hidden overflow-x-auto border border-white/5 shadow-lg">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-fuchsia-900/20 text-fuchsia-100 border-b border-fuchsia-500/20">
+                            <th class="p-5 font-semibold">Característica</th>
+                            <th class="p-5 font-semibold">QA Tradicional</th>
+                            <th class="p-5 font-semibold">QA con IA</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-300 text-sm md:text-base">
+                        <tr class="transition-colors hover:bg-white/5 border-b border-white/5">
+                            <td class="p-5 font-bold text-gray-100">Mantenimiento</td>
+                            <td class="p-5 text-gray-400">Alto (los selectores se rompen)</td>
+                            <td class="p-5 text-fuchsia-400 font-semibold flex items-center"><svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Bajo (Self-healing)</td>
+                        </tr>
+                        <tr class="transition-colors hover:bg-white/5 border-b border-white/5">
+                            <td class="p-5 font-bold text-gray-100">Cobertura visual</td>
+                            <td class="p-5 text-gray-400">Limitada o nula</td>
+                            <td class="p-5 text-fuchsia-400 font-semibold flex items-center"><svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Total (Visión)</td>
+                        </tr>
+                        <tr class="transition-colors hover:bg-white/5">
+                            <td class="p-5 font-bold text-gray-100">Generación de datos</td>
+                            <td class="p-5 text-gray-400">Manual / Scripts estáticos</td>
+                            <td class="p-5 text-fuchsia-400 font-semibold flex items-center"><svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Dinámica</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="bg-gray-900/40 p-10 rounded-3xl text-center border border-white/5 shadow-lg relative overflow-hidden">
+            <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-full h-1 bg-gradient-to-r from-transparent via-fuchsia-500 to-transparent opacity-50"></div>
+            
+            <h2 class="text-2xl font-bold mb-4 text-white">Prueba de Generación de Datos</h2>
+            <p class="text-gray-400 mb-8 max-w-2xl mx-auto">
+                Las IA en QA son excelentes generando datos mockeos para pruebas. Simula este comportamiento dinámico.
+            </p>
+            <button id="btn-generate" class="bg-gradient-to-r from-fuchsia-600 to-pink-600 hover:from-fuchsia-500 hover:to-pink-500 text-white font-bold py-4 px-10 rounded-full transition-all duration-300 transform hover:-translate-y-1 hover:shadow-[0_10px_25px_-5px_rgba(217,70,239,0.4)] ring-1 ring-white/20 focus:outline-none focus:ring-fuchsia-500">
+                Generar Usuarios Falsos
+            </button>
+            
+            <div id="results-container" class="mt-10 text-left min-h-[100px]">
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-black border-t border-fuchsia-500/20 mt-10">
+  <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center text-gray-400 text-sm">
+    
+    <p>© 2026 DevAI. Todos los derechos reservados.</p>
+    
+    <p>
+      Construido con 
+      <span class="text-fuchsia-400 font-semibold">HTML</span>, 
+      <span class="text-fuchsia-400 font-semibold">Tailwind</span> y 
+      <span class="text-fuchsia-400 font-semibold">JS</span>
+    </p>
+
+  </div>
+</footer>
+
+    <script src="../js/app.js"></script>
+</body>
+</html>
+
+
+
+

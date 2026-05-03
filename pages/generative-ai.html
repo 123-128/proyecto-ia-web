@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA Generativa - DevAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="bg-gray-950 text-white font-inter flex flex-col min-h-screen selection:bg-fuchsia-500/30 selection:text-fuchsia-100">
+
+    <nav class="glassmorphism sticky top-0 z-50 bg-gray-950/80 border-b border-white/5 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <a href="../index.html" class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-400 to-pink-500 hover:opacity-80 transition-opacity">
+                        DevAI
+                    </a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-6">
+                        <a href="../index.html" class="px-3 py-2 text-sm font-medium text-gray-300 hover:text-fuchsia-400 transition-colors">Inicio</a>
+                        <a href="generative-ai.html" class="px-3 py-2 text-sm font-medium text-fuchsia-400 transition-colors">IA Generativa</a>
+                        <a href="agents.html" class="px-3 py-2 text-sm font-medium text-gray-300 hover:text-fuchsia-400 transition-colors">Agentes</a>
+                        <a href="qa.html" class="px-3 py-2 text-sm font-medium text-gray-300 hover:text-fuchsia-400 transition-colors">QA & Testing</a>
+                    </div>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <button id="menu-btn" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-fuchsia-400 hover:bg-white/5 transition-colors duration-300">
+                        <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-900 border-b border-white/5">
+            <div class="px-4 pt-2 pb-4 space-y-2">
+                <a href="../index.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-fuchsia-400 hover:bg-white/5 transition-colors">Inicio</a>
+                <a href="generative-ai.html" class="block px-3 py-2 rounded-md text-base font-medium text-fuchsia-400 bg-fuchsia-500/10">IA Generativa</a>
+                <a href="agents.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-fuchsia-400 hover:bg-white/5 transition-colors">Agentes</a>
+                <a href="qa.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-fuchsia-400 hover:bg-white/5 transition-colors">QA & Testing</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="mb-16 text-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-400 to-pink-500">Modelos de Lenguaje (LLMs)</h1>
+            <div class="bg-gray-900/60 p-8 rounded-3xl text-left border border-white/5 shadow-[0_0_40px_rgba(0,0,0,0.5)]">
+                <p class="text-lg text-gray-300 leading-relaxed max-w-4xl mx-auto text-center">
+                    Los <strong class="text-fuchsia-400">LLMs (Large Language Models)</strong> son sistemas entrenados con cantidades masivas de texto. En el desarrollo web, actúan como asistentes avanzados capaces de generar, refactorizar y explicar código desde HTML hasta lógica compleja en JavaScript.
+                </p>
+            </div>
+        </div>
+
+        <div class="mb-12">
+            <h2 class="text-3xl font-bold mb-8 text-gray-100 flex items-center">
+                <span class="w-8 h-1 bg-fuchsia-500 rounded-full mr-4 block"></span>
+                Comparativa de Modelos
+            </h2>
+            <div class="bg-gray-900/40 rounded-2xl overflow-hidden overflow-x-auto border border-white/5 shadow-lg">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-fuchsia-900/20 text-fuchsia-100 border-b border-fuchsia-500/20">
+                            <th class="p-5 font-semibold">Modelo</th>
+                            <th class="p-5 font-semibold">Desarrollador</th>
+                            <th class="p-5 font-semibold">Fortalezas</th>
+                            <th class="p-5 font-semibold">Debilidades</th>
+                            <th class="p-5 font-semibold">Casos de uso</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-300 text-sm md:text-base">
+                        <tr class="transition-colors hover:bg-white/5 border-b border-white/5">
+                            <td class="p-5 font-bold text-gray-100">GPT-4o</td>
+                            <td class="p-5">OpenAI</td>
+                            <td class="p-5">Razonamiento lógico rápido y versátil.</td>
+                            <td class="p-5">Límite de contexto menor a Claude.</td>
+                            <td class="p-5 text-gray-400">Copilot, refactorización, bases de código.</td>
+                        </tr>
+                        <tr class="transition-colors hover:bg-white/5 border-b border-white/5">
+                            <td class="p-5 font-bold text-gray-100">Claude 3.5 Sonnet</td>
+                            <td class="p-5">Anthropic</td>
+                            <td class="p-5">Excelente en código y diseño UI. Gran contexto.</td>
+                            <td class="p-5">Ecosistema de integraciones menos maduro.</td>
+                            <td class="p-5 text-gray-400">Revisión de arquitectura, diseño web rápido.</td>
+                        </tr>
+                        <tr class="transition-colors hover:bg-white/5">
+                            <td class="p-5 font-bold text-gray-100">Gemini 1.5 Pro</td>
+                            <td class="p-5">Google</td>
+                            <td class="p-5">Contexto masivo (2M tokens).</td>
+                            <td class="p-5">Estilo de respuesta a veces diferente.</td>
+                            <td class="p-5 text-gray-400">Procesamiento de logs largos, búsqueda.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+   <footer class="bg-black border-t border-fuchsia-500/20 mt-10">
+  <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center text-gray-400 text-sm">
+    
+    <p>© 2026 DevAI. Todos los derechos reservados.</p>
+    
+    <p>
+      Construido con 
+      <span class="text-fuchsia-400 font-semibold">HTML</span>, 
+      <span class="text-fuchsia-400 font-semibold">Tailwind</span> y 
+      <span class="text-fuchsia-400 font-semibold">JS</span>
+    </p>
+
+  </div>
+</footer>
+
+    <script src="../js/app.js"></script>
+</body>
+</html>
+
